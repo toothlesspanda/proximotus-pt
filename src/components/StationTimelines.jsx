@@ -103,18 +103,18 @@ function readOpen() {
   try { return new Set(JSON.parse(localStorage.getItem(OPEN_KEY)) || []) } catch { return new Set() }
 }
 
-export default function StationTimelines({ data, lineStatus, loading, expanded, nearest }) {
+export default function StationTimelines({ data, lineStatus, loading, expanded, selected }) {
   const [open, setOpen] = useState(readOpen)
-  const hereId = nearest?.station.stopId
+  const hereId = selected?.station.stopId
   const hereLines = hereId ? linesAtStop(hereId) : []
 
-  // Open the line(s) of the nearest station and bring its row into view
+  // Open the line(s) of the selected station and bring its row into view
   useEffect(() => {
     if (!hereLines.length) return
     setOpen(prev => new Set([...prev, ...hereLines]))
     const t = setTimeout(() => document.querySelector(".coord-row--here")?.scrollIntoView({ block: "center", behavior: "smooth" }), 80)
     return () => clearTimeout(t)
-  }, [nearest])
+  }, [selected])
 
   const toggle = (lineId) => {
     setOpen(prev => {
@@ -159,7 +159,7 @@ export default function StationTimelines({ data, lineStatus, loading, expanded, 
               >
                 <h3 style={{ color: line.color }}>
                   {line.label}
-                  {hereLines.includes(lineId) && <span className="line-status-tag">Perto de ti</span>}
+                  {hereLines.includes(lineId) && <span className="line-status-tag">{selected.source === "location" ? "Perto de ti" : "Selecionada"}</span>}
                   {lineStatus?.[lineId]?.trim() && lineStatus[lineId].trim() !== "Ok" && (
                     <span className="line-status-tag line-status-tag--warn">{lineStatus[lineId].trim()}</span>
                   )}

@@ -3,7 +3,8 @@ import { useMetroData } from "./hooks/useMetroData"
 import { useGeolocation } from "./hooks/useGeolocation"
 import MetroMap from "./components/MetroMap"
 import BottomPanel from "./components/BottomPanel"
-import { findStation } from "./data/lines"
+import { findStation, linesAtStop } from "./data/lines"
+import StationSearch from "./components/StationSearch"
 
 const THEMES = ["dark", "light"]
 const VIEWS = ["station", "times", "map"]
@@ -27,6 +28,8 @@ export default function App() {
   const [lineFocus, setLineFocus] = useState(null)
   const [mapMode, setMapMode] = useState("nav") // "nav": station-by-station navigation, "global": SVG overview
   const [pendingZoom, setPendingZoom] = useState(null)
+  // The station every view focuses on: found by location or by search
+  const [selected, setSelected] = useState(null) // { station, distance?, source: "location" | "search" }
   const navStation = useRef(null) // station currently centered in the navigation
 
   useEffect(() => {
@@ -79,16 +82,27 @@ export default function App() {
     geo.locate()
   }, [geo.locate])
 
-  // Deselect the location: the highlights that came from it go away
-  const handleResetLocation = useCallback(() => {
-    track('locate-clear')
+  // A new location (the user pressed the button) selects the nearest station
+  useEffect(() => {
+    if (geo.nearest) setSelected({ station: geo.nearest.station, distance: geo.nearest.distance, source: "location" })
+  }, [geo.nearest])
+
+  const pickStation = useCallback((stopId) => {
+    track('search')
+    const lineId = linesAtStop(stopId)[0]
+    setSelected({ station: { ...findStation(lineId, stopId), lineId }, source: "search" })
+  }, [])
+
+  const clearSelected = useCallback(() => {
+    track('clear')
+    setSelected(null)
     geo.clear()
   }, [geo.clear])
 
-  // A new location (the user pressed the button again) re-centers the global map on the nearest station
+  // Whatever selects a station also re-centers the global map on it
   useEffect(() => {
-    if (geo.nearest) setPendingZoom({ x: geo.nearest.station.x, y: geo.nearest.station.y })
-  }, [geo.nearest])
+    if (selected) setPendingZoom({ x: selected.station.x, y: selected.station.y })
+  }, [selected])
 
   return (
     <>
@@ -120,15 +134,16 @@ export default function App() {
           </div>
         </div>
       )}
+      <StationSearch selected={selected} onPick={pickStation} onClear={clearSelected} />
       {showGlobal && (
         <MetroMap
           metroData={data}
-          nearestStation={geo.nearest}
+          selected={selected}
           setZoomToPointFn={setZoomToPointFn}
           onOpenLine={openLine}
         />
       )}
-      <BottomPanel global={showGlobal} lineFocus={lineFocus} onStationChange={(lineId, stopId) => { navStation.current = { lineId, stopId } }} view={view} theme={theme} onCycleTheme={cycleTheme} data={data} lineStatus={lineStatus} loading={loading} onRefresh={refresh} nearestStation={geo.nearest} onLocate={handleLocate} onResetLocation={handleResetLocation} locating={geo.locating} geoError={geo.error} />
+      <BottomPanel global={showGlobal} lineFocus={lineFocus} onStationChange={(lineId, stopId) => { navStation.current = { lineId, stopId } }} view={view} theme={theme} onCycleTheme={cycleTheme} data={data} lineStatus={lineStatus} loading={loading} onRefresh={refresh} selected={selected} onLocate={handleLocate} locating={geo.locating} geoError={geo.error} />
     </>
   )
 }

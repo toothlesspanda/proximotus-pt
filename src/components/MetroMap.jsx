@@ -7,15 +7,15 @@ import Interchange from "./Interchange"
 import Trains from "./Trains"
 import StationSheet from "./StationSheet"
 
-export default function MetroMap({ metroData, nearestStation, setZoomToPointFn, onOpenLine }) {
+export default function MetroMap({ metroData, selected, setZoomToPointFn, onOpenLine }) {
   const [selectedStop, setSelectedStop] = useState(null)
-  // Select the nearest station when a new location arrives (not when the map is just opened)
-  const seenNearest = useRef(nearestStation)
+  // Open the times of a newly selected station (not when the map is just opened)
+  const seenSelected = useRef(selected)
   useEffect(() => {
-    if (nearestStation === seenNearest.current) return
-    seenNearest.current = nearestStation
-    if (nearestStation) setSelectedStop(nearestStation.station.stopId)
-  }, [nearestStation])
+    if (selected === seenSelected.current) return
+    seenSelected.current = selected
+    if (selected) setSelectedStop(selected.station.stopId)
+  }, [selected])
   const { viewBox, containerRef, handlers, onWheel, zoomIn, zoomOut, zoomReset, zoomToPoint, panTo } = useMapControls()
   const wheelRef = useRef(onWheel)
   wheelRef.current = onWheel
@@ -63,7 +63,7 @@ export default function MetroMap({ metroData, nearestStation, setZoomToPointFn, 
                   index={i}
                   defaultSide={line.labelSide}
                   hideLabel={interchangeIds.has(`${lineId}:${station.stopId}`)}
-                  isNearest={nearestStation?.station.stopId === station.stopId}
+                  isNearest={selected?.station.stopId === station.stopId}
                   isExpanded={selectedStop === station.stopId}
                   onSelect={() => {
                     const deselect = selectedStop === station.stopId
@@ -78,8 +78,8 @@ export default function MetroMap({ metroData, nearestStation, setZoomToPointFn, 
             <Interchange key={`${l1}:${s1}-${l2}:${s2}`} pair={[[l1, s1], [l2, s2]]} />
           ))}
           <Trains metroData={metroData} />
-          {nearestStation && (
-            <g className="location-marker" transform={`translate(${nearestStation.station.x},${nearestStation.station.y - 120}) scale(3)`}>
+          {selected && (
+            <g className="location-marker" transform={`translate(${selected.station.x},${selected.station.y - 120}) scale(3)`}>
               <path d="M0-30c-11 0-20 9-20 20C-20 1 0 30 0 30S20 1 20-10C20-21 11-30 0-30z" className="location-dot" />
               <circle cx="0" cy="-10" r="8" className="location-dot-inner" />
             </g>

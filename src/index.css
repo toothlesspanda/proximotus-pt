@@ -78,6 +78,16 @@ body {
 
 button { -webkit-tap-highlight-color: transparent; transition: background 0.15s ease, opacity 0.15s ease; }
 
+/* One search for every view */
+.search-bar { display: flex; align-items: center; gap: 8px; flex-shrink: 0; width: 100%; max-width: 520px; margin: 0 auto; padding: 0 16px 6px; }
+.search-clear {
+  width: 36px; height: 36px; flex-shrink: 0;
+  border: none; border-radius: 50%;
+  background: var(--color-fill); color: var(--color-text-muted);
+  font-family: inherit; font-size: 1.4rem; line-height: 1;
+  cursor: pointer;
+}
+
 /* Loading toast */
 .loading-toast {
   position: fixed;
@@ -634,7 +644,17 @@ button { -webkit-tap-highlight-color: transparent; transition: background 0.15s 
 
 /* Station view */
 .station-view { max-width: 520px; margin: 0 auto; padding: 8px 20px 40px; }
-.st-search { display: flex; gap: 10px; align-items: center; }
+.st-tripbar { display: flex; justify-content: center; margin-top: 10px; }
+.st-trip-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 16px;
+  background: var(--color-fill); border: none; border-radius: 999px;
+  color: var(--color-text-muted);
+  font-family: inherit; font-size: 0.85rem; font-weight: 600;
+  cursor: pointer;
+}
+.st-trip-btn svg { transition: transform 0.2s ease; }
+.st-trip-btn--open svg { transform: rotate(180deg); }
 .st-empty { margin-top: 48px; text-align: center; color: var(--color-text-muted); line-height: 1.5; }
 
 .st-lines { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-top: 14px; }
@@ -650,8 +670,6 @@ button { -webkit-tap-highlight-color: transparent; transition: background 0.15s 
 }
 .st-line-chip--active { background: var(--color-surface); color: var(--color-text); box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
 
-.st-toggle svg { transition: transform 0.2s ease; }
-.st-toggle--open svg { transform: rotate(180deg); }
 .st-head { margin-top: 28px; text-align: center; }
 .st-name { font-size: 2rem; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; }
 .st-meta { display: block; margin-top: 6px; font-size: 0.85rem; font-weight: 600; color: var(--line-color, var(--color-text-muted)); }

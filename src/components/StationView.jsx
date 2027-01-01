@@ -4,29 +4,26 @@ import { DESTINATIONS } from "../constants"
 import { formatEta as eta } from "../utils"
 import { getAllStations } from "../routeFinder"
 import { getStationEntry, terminalName } from "./StationTimelines"
-import Autocomplete from "./Autocomplete"
 import Times from "./Times"
 import LineBadge from "./LineBadge"
 import { DestinationField, TripRoutes } from "./TripPlanner"
 
 const allStations = getAllStations()
-const options = allStations.map(s => ({ label: s.name, value: s.stopId }))
 const LAST_KEY = "last_station"
 
 function readLastStation() {
   try { return localStorage.getItem(LAST_KEY) } catch { return null }
 }
 
-export default function StationView({ data, nearest }) {
-  const [manual, setManual] = useState(null)
+export default function StationView({ data, selected }) {
   const [pickedLine, setPickedLine] = useState(null)
   const [tripOpen, setTripOpen] = useState(false)
   const [trip, setTrip] = useState({ name: "", stopId: "" })
 
-  const stopId = manual ?? nearest?.station.stopId ?? readLastStation()
+  const stopId = selected?.station.stopId ?? readLastStation()
 
-  // Pressing the location button again brings the nearest station back, even after a manual search
-  useEffect(() => { if (nearest) { setManual(null); setPickedLine(null) } }, [nearest])
+  // A new selection starts on the line it came with
+  useEffect(() => { setPickedLine(null) }, [selected])
 
   useEffect(() => {
     if (!stopId) return
@@ -40,37 +37,28 @@ export default function StationView({ data, nearest }) {
 
   const linesHere = useMemo(() => linesAtStop(stopId), [stopId])
 
-  const search = (
-    <div className="st-search">
-      <Autocomplete
-        options={options}
-        value={allStations.find(s => s.stopId === stopId)?.name ?? ""}
-        placeholder="Procurar estação…"
-        onChange={(_name, id) => { setManual(id); setPickedLine(null) }}
-      />
-      {origin && (
-        <button
-          className={`about-btn st-toggle${tripOpen ? " st-toggle--open" : ""}`}
-          title="Ir para…"
-          aria-expanded={tripOpen}
-          onClick={() => { setTripOpen(o => !o); setTrip({ name: "", stopId: "" }) }}
-        >
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6l5 5 5-5" /></svg>
-        </button>
-      )}
+  const tripToggle = origin && (
+    <div className="st-tripbar">
+      <button
+        className={`st-trip-btn${tripOpen ? " st-trip-btn--open" : ""}`}
+        aria-expanded={tripOpen}
+        onClick={() => { setTripOpen(o => !o); setTrip({ name: "", stopId: "" }) }}
+      >
+        Ir para…
+        <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6l5 5 5-5" /></svg>
+      </button>
     </div>
   )
 
   if (linesHere.length === 0) {
     return (
       <div className="station-view">
-        {search}
-        <p className="st-empty">Escolhe uma estação ou toca no botão de localização para ver os próximos metros.</p>
+        <p className="st-empty">Procura uma estação ou toca no botão de localização para ver os próximos metros.</p>
       </div>
     )
   }
 
-  const nearestLine = nearest?.station.stopId === stopId ? nearest.station.lineId : null
+  const nearestLine = selected?.station.stopId === stopId ? selected.station.lineId : null
   const lineId = [pickedLine, nearestLine].find(id => id && linesHere.includes(id)) ?? linesHere[0]
   const line = lines[lineId]
   const idx = line.stations.findIndex(s => s.stopId === stopId)
@@ -84,7 +72,7 @@ export default function StationView({ data, nearest }) {
   const eA = isTerminalA ? null : getStationEntry(data, lineId, stopId, "a", isTerminalB)
   const eB = isTerminalB ? null : getStationEntry(data, lineId, stopId, "b", isTerminalA)
 
-  const distance = manual == null && nearest?.station.stopId === stopId ? Math.round(nearest.distance / 10) * 10 : null
+  const distance = selected?.source === "location" && selected.station.stopId === stopId ? Math.round(selected.distance / 10) * 10 : null
 
   const detail = (
     <>
@@ -163,7 +151,7 @@ export default function StationView({ data, nearest }) {
 
   return (
     <div className={`station-view${tripOpen ? " station-view--compact" : ""}`}>
-      {search}
+      {tripToggle}
       {tripOpen && (
         <DestinationField origin={origin} value={trip.name} onChange={(name, stopId) => setTrip({ name, stopId })} />
       )}
