@@ -22,15 +22,36 @@ function dedup(entries) {
 
 const LINE_IDS = Object.keys(LINE_NAMES)
 
+// Local-only: serve src/data/dummy/waitTimes.json instead of the API (dev server only)
+const USE_DUMMY = import.meta.env.DEV &&
+  (import.meta.env.VITE_USE_DUMMY === "true" || new URLSearchParams(location.search).has("demo"))
+
 export function useMetroData() {
   const [data, setData] = useState({})
   const [lineStatus, setLineStatus] = useState(null)
   const [refreshing, setRefreshing] = useState(true)
+  const [loaded, setLoaded] = useState(false)
+  const [error, setError] = useState(false)
 
   async function loadAll(cancelled) {
     setRefreshing(true)
 
-    try { await getToken() } catch (e) { console.error("Error getting token:", e); return }
+    if (USE_DUMMY) {
+      const { default: dummy } = await import("../data/dummy/waitTimes.json")
+      if (cancelled.current) return
+      setLineStatus(dummy.lineStatus)
+      setData(Object.fromEntries(Object.entries(dummy.waitTimes).map(([id, list]) => [id, dedup(list)])))
+      setError(false)
+      setRefreshing(false)
+      setLoaded(true)
+      return
+    }
+
+    try { await getToken() } catch (e) {
+      console.error("Error getting token:", e)
+      if (!cancelled.current) { setError(true); setRefreshing(false); setLoaded(true) }
+      return
+    }
     if (cancelled.current) return
 
     try {
@@ -38,15 +59,19 @@ export function useMetroData() {
       if (!cancelled.current) setLineStatus(res.resposta || null)
     } catch (e) { console.error("Error line status:", e) }
 
-    for (const lineId of LINE_IDS) {
-      if (cancelled.current) return
+    let succeeded = 0
+    await Promise.all(LINE_IDS.map(async (lineId) => {
       try {
         const res = await fetchWaitTimes(LINE_NAMES[lineId])
+        succeeded++
         if (!cancelled.current) setData(prev => ({ ...prev, [lineId]: dedup(res.resposta || []) }))
       } catch (e) { console.error(`Error ${lineId}:`, e) }
-    }
+    }))
+    if (cancelled.current) return
 
-    if (!cancelled.current) setRefreshing(false)
+    setError(succeeded === 0)
+    setRefreshing(false)
+    setLoaded(true)
   }
 
   useEffect(() => {
@@ -65,5 +90,5 @@ export function useMetroData() {
     loadAll(cancelled)
   }
 
-  return { data, lineStatus, loading: refreshing, refresh }
+  return { data, lineStatus, loading: refreshing, loaded, error, refresh }
 }
