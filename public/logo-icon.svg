@@ -1,8 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
-  <!-- Pipe horizontal que dobra para baixo (vermelha) -->
-  <path d="M4 14 L28 14 Q36 14 36 22 L36 44" stroke="#ee1c25" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <!-- Pipe vertical (amarela) -->
-  <path d="M24 4 L24 44" stroke="#f6c700" stroke-width="10" fill="none" stroke-linecap="round"/>
-  <!-- Pipe horizontal abaixo (verde) -->
-  <path d="M4 32 L44 32" stroke="#00a651" stroke-width="10" fill="none" stroke-linecap="round"/>
+  <!-- Timeline: a line with a big station and the next one below -->
+  <path d="M24 3 L24 45" stroke="#ff453a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <circle cx="24" cy="20" r="9" fill="#17181c" stroke="#ff453a" stroke-width="5.5"/>
+  <circle cx="24" cy="40" r="3" fill="#17181c" stroke="#ff453a" stroke-width="3"/>
 </svg>
