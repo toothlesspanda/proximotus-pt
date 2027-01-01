@@ -80,13 +80,17 @@ button { -webkit-tap-highlight-color: transparent; transition: background 0.15s 
 
 /* One search for every view */
 .search-bar { display: flex; align-items: center; gap: 8px; flex-shrink: 0; width: 100%; max-width: 520px; margin: 0 auto; padding: 0 16px 6px; }
+.search-field { position: relative; display: flex; flex: 1; min-width: 0; }
+.search-field--filled .ac-input { padding-right: 40px; } /* the x sits over the right end of the field */
 .search-clear {
-  width: 40px; height: 40px; flex-shrink: 0;
+  position: absolute; right: 5px; top: 50%; transform: translateY(-50%);
+  width: 28px; height: 28px;
   border: none; border-radius: 50%;
-  background: var(--color-fill); color: var(--color-text-muted);
-  font-family: inherit; font-size: 1.4rem; line-height: 1;
+  background: none; color: var(--color-text-muted);
+  font-family: inherit; font-size: 1.3rem; line-height: 1;
   cursor: pointer;
 }
+.search-clear:hover { background: var(--color-border-light); }
 
 /* Loading toast */
 .loading-toast {
