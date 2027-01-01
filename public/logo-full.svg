@@ -1,4 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="120" viewBox="0 0 480 120">
+  <style>
+    .word { fill: #17181c; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", system-ui, sans-serif; font-weight: 800; font-size: 64px; letter-spacing: -2.6px; }
+    @media (prefers-color-scheme: dark) { .word { fill: #ececf0; } }
+  </style>
   <g transform="translate(6 10) scale(2.0833)">
   <rect width="48" height="48" rx="11" fill="#17181c"/>
   <g transform="translate(24 24) scale(0.86) translate(-24 -24)">
@@ -12,5 +16,5 @@
     <circle cx="24" cy="40" r="3" fill="#17181c" stroke="#ffd60a" stroke-width="3"/>
   </g>
   </g>
-  <text x="124" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="62" fill="#fff" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="-2">Proximotus</text>
+  <text class="word" x="124" y="79">Proximotus</text>
 </svg>

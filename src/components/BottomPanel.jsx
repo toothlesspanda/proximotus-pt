@@ -42,8 +42,7 @@ export default function BottomPanel({ global, lineFocus, onStationChange, view, 
       <div className="info-panel-header">
         <div className="info-panel-title">
           <button className={`logo-btn${showAbout ? " about-btn--active" : ""}`} onClick={() => { track('about'); setShowAbout(a => !a) }} title="Sobre">
-            <img src="/logo.svg" alt="" width="28" height="28" />
-            <span className="logo-word">Proximotus</span>
+            <img src="/logo.svg" alt="Proximotus" width="28" height="28" />
           </button>
           <button className="refresh-btn" onClick={onRefresh} title="Atualizar"><span className={loading ? "refresh-icon refresh-icon--loading" : "refresh-icon"}>&#8635;</span></button><span className="refresh-hint">atualiza a cada 15s</span>
         </div>
@@ -61,7 +60,10 @@ export default function BottomPanel({ global, lineFocus, onStationChange, view, 
 
       {showAbout && (
         <div className="about-panel">
-          <img src="/logo-full.svg" alt="Proximotus" className="about-logo" />
+          <div className="about-brand">
+            <img src="/logo.svg" alt="" width="40" height="40" />
+            <span className="about-brand-name">Proximotus</span>
+          </div>
           <p>Mapa interativo em tempo real do Metro de Lisboa.</p>
           <p>Projeto open source — mostra a posição estimada dos comboios e tempos de espera em cada estação, utilizando dados da API pública do Metropolitano de Lisboa.</p>
           <div className="about-links">
