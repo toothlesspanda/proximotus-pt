@@ -72,8 +72,6 @@ export default function StationView({ data, selected }) {
   const eA = isTerminalA ? null : getStationEntry(data, lineId, stopId, "a", isTerminalB)
   const eB = isTerminalB ? null : getStationEntry(data, lineId, stopId, "b", isTerminalA)
 
-  const distance = selected?.source === "location" && selected.station.stopId === stopId ? Math.round(selected.distance / 10) * 10 : null
-
   const detail = (
     <>
         {linesHere.length > 1 && (
@@ -94,7 +92,7 @@ export default function StationView({ data, selected }) {
         <div className="st-head" style={{ "--line-color": line.color }}>
           <h2 className="st-name">{station.name}</h2>
           <span className="st-meta">
-            {line.label}{distance != null && ` · a ${distance} m`}
+            {line.label}
           </span>
         </div>
 

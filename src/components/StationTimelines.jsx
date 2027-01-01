@@ -159,7 +159,7 @@ export default function StationTimelines({ data, lineStatus, loading, expanded, 
               >
                 <h3 style={{ color: line.color }}>
                   {line.label}
-                  {hereLines.includes(lineId) && <span className="line-status-tag">{selected.source === "location" ? "Perto de ti" : "Selecionada"}</span>}
+                  {hereLines.includes(lineId) && <span className="line-status-tag">Selecionada</span>}
                   {lineStatus?.[lineId]?.trim() && lineStatus[lineId].trim() !== "Ok" && (
                     <span className="line-status-tag line-status-tag--warn">{lineStatus[lineId].trim()}</span>
                   )}

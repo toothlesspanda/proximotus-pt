@@ -57,7 +57,7 @@ export default function LineView({ data, focus, selected, onStationChange }) {
             <LineBadge lineId={id} />
           </button>
         ))}
-        {selected?.station.stopId === station.stopId && <span className="ln-meta">{selected.source === "location" ? "Perto de ti" : "Selecionada"}</span>}
+        {selected?.station.stopId === station.stopId && <span className="ln-meta">Selecionada</span>}
       </div>
 
       <LineStage
