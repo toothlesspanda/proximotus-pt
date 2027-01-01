@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="480" height="120" viewBox="0 0 480 120">
-  <g transform="translate(6 5) scale(2.3)">
-  <!-- the line: red above the station, yellow below it -->
-  <path d="M24 3 L24 20" stroke="#ff453a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-  <path d="M24 20 L24 45" stroke="#ffd60a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-  <!-- big station: a ring of four colors by position -->
-  <circle cx="24" cy="20" r="9" fill="#17181c" stroke="none"/>
-  <path d="M17.47 13.80 A9 9 0 0 1 30.53 13.80" stroke="#ff453a" stroke-width="5.5" fill="none"/>
-  <path d="M30.20 13.47 A9 9 0 0 1 30.20 26.53" stroke="#2f9bff" stroke-width="5.5" fill="none"/>
-  <path d="M30.53 26.20 A9 9 0 0 1 17.47 26.20" stroke="#ffd60a" stroke-width="5.5" fill="none"/>
-  <path d="M17.80 26.53 A9 9 0 0 1 17.80 13.47" stroke="#32d74b" stroke-width="5.5" fill="none"/>
-  <!-- next station -->
-  <circle cx="24" cy="40" r="3" fill="#17181c" stroke="#ffd60a" stroke-width="3"/>
+  <g transform="translate(6 10) scale(2.0833)">
+  <rect width="48" height="48" rx="11" fill="#17181c"/>
+  <g transform="translate(24 24) scale(0.86) translate(-24 -24)">
+    <path d="M24 3 L24 20" stroke="#ff453a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M24 20 L24 45" stroke="#ffd60a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <circle cx="24" cy="20" r="9" fill="#17181c" stroke="none"/>
+    <path d="M17.47 13.80 A9 9 0 0 1 30.53 13.80" stroke="#ff453a" stroke-width="5.5" fill="none"/>
+    <path d="M30.20 13.47 A9 9 0 0 1 30.20 26.53" stroke="#2f9bff" stroke-width="5.5" fill="none"/>
+    <path d="M30.53 26.20 A9 9 0 0 1 17.47 26.20" stroke="#ffd60a" stroke-width="5.5" fill="none"/>
+    <path d="M17.80 26.53 A9 9 0 0 1 17.80 13.47" stroke="#32d74b" stroke-width="5.5" fill="none"/>
+    <circle cx="24" cy="40" r="3" fill="#17181c" stroke="#ffd60a" stroke-width="3"/>
   </g>
-  <text x="104" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="62" fill="#fff" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="-2">Proximotus</text>
+  </g>
+  <text x="124" y="82" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-weight="800" font-size="62" fill="#fff" stroke="#000" stroke-width="6" paint-order="stroke" letter-spacing="-2">Proximotus</text>
 </svg>
