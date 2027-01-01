@@ -42,7 +42,8 @@ export default function BottomPanel({ global, lineFocus, onStationChange, view, 
       <div className="info-panel-header">
         <div className="info-panel-title">
           <button className={`logo-btn${showAbout ? " about-btn--active" : ""}`} onClick={() => { track('about'); setShowAbout(a => !a) }} title="Sobre">
-            <img src="/logo.svg" alt="PM" width="24" height="24" />
+            <img src="/logo.svg" alt="" width="28" height="28" />
+            <span className="logo-word">Proximotus</span>
           </button>
           <button className="refresh-btn" onClick={onRefresh} title="Atualizar"><span className={loading ? "refresh-icon refresh-icon--loading" : "refresh-icon"}>&#8635;</span></button><span className="refresh-hint">atualiza a cada 15s</span>
         </div>

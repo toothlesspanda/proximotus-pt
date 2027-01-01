@@ -249,6 +249,8 @@ button { -webkit-tap-highlight-color: transparent; transition: background 0.15s 
   opacity: 0.85;
 }
 .logo-btn:hover { opacity: 1; }
+.logo-btn { gap: 8px; color: var(--color-text); }
+.logo-word { font-size: 1.05rem; font-weight: 800; letter-spacing: -0.04em; }
 
 .locating { animation: blink 0.8s ease-in-out infinite; }
 @keyframes blink {
