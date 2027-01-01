@@ -9,6 +9,8 @@ export const lines = {
   vermelha: {
     color: LINE_COLORS.vermelha,
     label: "Vermelha",
+    code: "VM",
+    solid: "var(--color-line-vermelha-solid)",
     labelSide: "above",
     path: [
       { x: 0, y: 500 },
@@ -33,6 +35,8 @@ export const lines = {
   verde: {
     color: LINE_COLORS.verde,
     label: "Verde",
+    code: "VD",
+    solid: "var(--color-line-verde-solid)",
     labelSide: "below",
     path: [
       { x: 2000, y: 3500 },
@@ -59,6 +63,8 @@ export const lines = {
   amarela: {
     color: LINE_COLORS.amarela,
     label: "Amarela",
+    code: "AM",
+    solid: "var(--color-line-amarela-solid)",
     labelSide: "above",
     path: [
       { x: 0, y: 2500 },
@@ -85,6 +91,8 @@ export const lines = {
   azul: {
     color: LINE_COLORS.azul,
     label: "Azul",
+    code: "AZ",
+    solid: "var(--color-line-azul-solid)",
     labelSide: "below",
     path: [
       { x: 0, y: 4500 },
@@ -131,4 +139,9 @@ export function findStation(lineId, stopId) {
   const line = lines[lineId]
   if (!line) return null
   return line.stations.find((s) => s.stopId === stopId) || null
+}
+
+// Ids of every line that serves a station (more than one for interchanges)
+export function linesAtStop(stopId) {
+  return Object.keys(lines).filter((id) => lines[id].stations.some((s) => s.stopId === stopId))
 }

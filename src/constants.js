@@ -10,5 +10,5 @@ export const DESTINATIONS = {
 
 export const PAGE_SIZE = 10
 
-// Perpendicular offset (SVG units) from center line to each rail track
-export const TRACK_OFFSET = 167
+// Perpendicular offset (SVG units) from the line to the lane where each direction's trains travel
+export const TRACK_OFFSET = 190

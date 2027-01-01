@@ -112,3 +112,12 @@ export function offsetPoints(points, offset) {
   }
   return result
 }
+
+// Wait label: "3 min", "A chegar" (under a minute), "Na estação" or "—"
+export function formatEta(t) {
+  if (t == null) return "—"
+  if (isAtStation(t)) return "Na estação"
+  const secs = typeof t === "number" ? t : parseInt(t, 10)
+  if (isNaN(secs)) return "—"
+  return secs < 60 ? "A chegar" : `${Math.round(secs / 60)} min`
+}
