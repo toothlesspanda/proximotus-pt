@@ -1,7 +1,7 @@
 # Proximotus
 
 <p align="center">
-  <img src="public/logo-full.png" alt="Proximotus" width="400" />
+  <img src="public/logo-full.svg" alt="Proximotus" width="400" />
 </p>
 
 **Proximotus** — *proxima deslocação*, do latim — é uma aplicação web interactiva que apresenta o mapa do metro de Lisboa em tempo real.

@@ -1,4 +1,4 @@
-import { findStation } from "../data/lines"
+import { findStation, lines } from "../data/lines"
 
 const tickStart = 280
 const tickEnd = 370
@@ -58,30 +58,38 @@ function getLabelLayout(station, side) {
   }
 }
 
-export default function Interchange({ pair, shortLabels }) {
+export default function Interchange({ pair }) {
   const [lineId, stopId] = pair[0]
   const station = findStation(lineId, stopId)
   if (!station) return null
 
   const side = station.labelPos || "above"
   const { tickProps, labelProps } = getLabelLayout(station, side)
-  const radius = 130
+  const radius = 125
+  const gradId = `ix-${lineId}-${stopId}`
+  const [from, to] = pair.map(([id]) => lines[id].color)
 
   return (
-    <g>
+    <g style={{ pointerEvents: "none" }}>
+      <defs>
+        <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" style={{ stopColor: from }} />
+          <stop offset="1" style={{ stopColor: to }} />
+        </linearGradient>
+      </defs>
       <circle
         cx={station.x}
         cy={station.y}
         r={radius}
-        fill="var(--color-accent)"
-        stroke="var(--color-text-muted)"
-        strokeWidth={15}
+        fill="var(--color-bg)"
+        stroke={`url(#${gradId})`}
+        strokeWidth={46}
       />
       <line
         {...tickProps}
-        stroke="var(--color-accent)"
-        strokeWidth={20}
-        opacity={0.7}
+        stroke="var(--color-text-muted)"
+        strokeWidth={14}
+        opacity={0.5}
       />
       <text
         {...labelProps}

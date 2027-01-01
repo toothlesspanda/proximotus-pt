@@ -1,0 +1,954 @@
+{
+ "lineStatus": {
+  "vermelha": " Ok",
+  "verde": " Ok",
+  "amarela": " Ok",
+  "azul": " Ok"
+ },
+ "waitTimes": {
+  "vermelha": [
+   {
+    "stop_id": "AP",
+    "destino": "38",
+    "tempoChegada1": "--",
+    "tempoChegada2": "398",
+    "comboio": "1",
+    "comboio2": "2",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "EN",
+    "destino": "38",
+    "tempoChegada1": "104",
+    "tempoChegada2": "450",
+    "comboio": "3",
+    "comboio2": "4",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "EN",
+    "destino": "60",
+    "tempoChegada1": "151",
+    "tempoChegada2": "504",
+    "comboio": "5",
+    "comboio2": "6",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "MO",
+    "destino": "38",
+    "tempoChegada1": "237",
+    "tempoChegada2": "571",
+    "comboio": "7",
+    "comboio2": "8",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "MO",
+    "destino": "60",
+    "tempoChegada1": "346",
+    "tempoChegada2": "561",
+    "comboio": "9",
+    "comboio2": "10",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "OR",
+    "destino": "38",
+    "tempoChegada1": "303",
+    "tempoChegada2": "641",
+    "comboio": "11",
+    "comboio2": "12",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "OR",
+    "destino": "60",
+    "tempoChegada1": "--",
+    "tempoChegada2": "334",
+    "comboio": "13",
+    "comboio2": "14",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CR",
+    "destino": "38",
+    "tempoChegada1": "388",
+    "tempoChegada2": "756",
+    "comboio": "15",
+    "comboio2": "16",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CR",
+    "destino": "60",
+    "tempoChegada1": "225",
+    "tempoChegada2": "624",
+    "comboio": "17",
+    "comboio2": "18",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "OL",
+    "destino": "38",
+    "tempoChegada1": "277",
+    "tempoChegada2": "582",
+    "comboio": "19",
+    "comboio2": "20",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "OL",
+    "destino": "60",
+    "tempoChegada1": "383",
+    "tempoChegada2": "633",
+    "comboio": "21",
+    "comboio2": "22",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CH",
+    "destino": "38",
+    "tempoChegada1": "354",
+    "tempoChegada2": "593",
+    "comboio": "23",
+    "comboio2": "24",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CH",
+    "destino": "60",
+    "tempoChegada1": "139",
+    "tempoChegada2": "404",
+    "comboio": "25",
+    "comboio2": "26",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "BV",
+    "destino": "38",
+    "tempoChegada1": "394",
+    "tempoChegada2": "694",
+    "comboio": "27",
+    "comboio2": "28",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "BV",
+    "destino": "60",
+    "tempoChegada1": "371",
+    "tempoChegada2": "536",
+    "comboio": "29",
+    "comboio2": "30",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "OS",
+    "destino": "38",
+    "tempoChegada1": "244",
+    "tempoChegada2": "531",
+    "comboio": "31",
+    "comboio2": "32",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "OS",
+    "destino": "60",
+    "tempoChegada1": "97",
+    "tempoChegada2": "492",
+    "comboio": "33",
+    "comboio2": "34",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AM",
+    "destino": "38",
+    "tempoChegada1": "--",
+    "tempoChegada2": "248",
+    "comboio": "35",
+    "comboio2": "36",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AM",
+    "destino": "60",
+    "tempoChegada1": "285",
+    "tempoChegada2": "684",
+    "comboio": "37",
+    "comboio2": "38",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "SA",
+    "destino": "38",
+    "tempoChegada1": "86",
+    "tempoChegada2": "345",
+    "comboio": "39",
+    "comboio2": "40",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "SA",
+    "destino": "60",
+    "tempoChegada1": "165",
+    "tempoChegada2": "429",
+    "comboio": "41",
+    "comboio2": "42",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "SS",
+    "destino": "60",
+    "tempoChegada1": "232",
+    "tempoChegada2": "547",
+    "comboio": "43",
+    "comboio2": "44",
+    "hora": "20270101120000"
+   }
+  ],
+  "verde": [
+   {
+    "stop_id": "TE",
+    "destino": "54",
+    "tempoChegada1": "382",
+    "tempoChegada2": "655",
+    "comboio": "45",
+    "comboio2": "46",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CG",
+    "destino": "54",
+    "tempoChegada1": "274",
+    "tempoChegada2": "595",
+    "comboio": "47",
+    "comboio2": "48",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CG",
+    "destino": "50",
+    "tempoChegada1": "221",
+    "tempoChegada2": "557",
+    "comboio": "49",
+    "comboio2": "50",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AL",
+    "destino": "54",
+    "tempoChegada1": "178",
+    "tempoChegada2": "519",
+    "comboio": "51",
+    "comboio2": "52",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AL",
+    "destino": "50",
+    "tempoChegada1": "254",
+    "tempoChegada2": "498",
+    "comboio": "53",
+    "comboio2": "54",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "RM",
+    "destino": "54",
+    "tempoChegada1": "176",
+    "tempoChegada2": "540",
+    "comboio": "55",
+    "comboio2": "56",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "RM",
+    "destino": "50",
+    "tempoChegada1": "64",
+    "tempoChegada2": "435",
+    "comboio": "57",
+    "comboio2": "58",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AE",
+    "destino": "54",
+    "tempoChegada1": "182",
+    "tempoChegada2": "373",
+    "comboio": "59",
+    "comboio2": "60",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AE",
+    "destino": "50",
+    "tempoChegada1": "418",
+    "tempoChegada2": "627",
+    "comboio": "61",
+    "comboio2": "62",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AM",
+    "destino": "54",
+    "tempoChegada1": "77",
+    "tempoChegada2": "350",
+    "comboio": "63",
+    "comboio2": "64",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AM",
+    "destino": "50",
+    "tempoChegada1": "75",
+    "tempoChegada2": "473",
+    "comboio": "65",
+    "comboio2": "66",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AR",
+    "destino": "54",
+    "tempoChegada1": "376",
+    "tempoChegada2": "765",
+    "comboio": "67",
+    "comboio2": "68",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AR",
+    "destino": "50",
+    "tempoChegada1": "324",
+    "tempoChegada2": "548",
+    "comboio": "69",
+    "comboio2": "70",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AN",
+    "destino": "54",
+    "tempoChegada1": "--",
+    "tempoChegada2": "217",
+    "comboio": "71",
+    "comboio2": "72",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AN",
+    "destino": "50",
+    "tempoChegada1": "20",
+    "tempoChegada2": "336",
+    "comboio": "73",
+    "comboio2": "74",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "IN",
+    "destino": "54",
+    "tempoChegada1": "316",
+    "tempoChegada2": "598",
+    "comboio": "75",
+    "comboio2": "76",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "IN",
+    "destino": "50",
+    "tempoChegada1": "115",
+    "tempoChegada2": "503",
+    "comboio": "77",
+    "comboio2": "78",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "MM",
+    "destino": "54",
+    "tempoChegada1": "169",
+    "tempoChegada2": "560",
+    "comboio": "79",
+    "comboio2": "80",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "MM",
+    "destino": "50",
+    "tempoChegada1": "215",
+    "tempoChegada2": "365",
+    "comboio": "81",
+    "comboio2": "82",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "RO",
+    "destino": "54",
+    "tempoChegada1": "274",
+    "tempoChegada2": "672",
+    "comboio": "83",
+    "comboio2": "84",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "RO",
+    "destino": "50",
+    "tempoChegada1": "--",
+    "tempoChegada2": "393",
+    "comboio": "85",
+    "comboio2": "86",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "BC",
+    "destino": "54",
+    "tempoChegada1": "407",
+    "tempoChegada2": "709",
+    "comboio": "87",
+    "comboio2": "88",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "BC",
+    "destino": "50",
+    "tempoChegada1": "126",
+    "tempoChegada2": "336",
+    "comboio": "89",
+    "comboio2": "90",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CS",
+    "destino": "50",
+    "tempoChegada1": "245",
+    "tempoChegada2": "409",
+    "comboio": "91",
+    "comboio2": "92",
+    "hora": "20270101120000"
+   }
+  ],
+  "amarela": [
+   {
+    "stop_id": "OD",
+    "destino": "48",
+    "tempoChegada1": "300",
+    "tempoChegada2": "642",
+    "comboio": "93",
+    "comboio2": "94",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "SR",
+    "destino": "48",
+    "tempoChegada1": "33",
+    "tempoChegada2": "212",
+    "comboio": "95",
+    "comboio2": "96",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "SR",
+    "destino": "43",
+    "tempoChegada1": "72",
+    "tempoChegada2": "407",
+    "comboio": "97",
+    "comboio2": "98",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AX",
+    "destino": "48",
+    "tempoChegada1": "34",
+    "tempoChegada2": "422",
+    "comboio": "99",
+    "comboio2": "100",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AX",
+    "destino": "43",
+    "tempoChegada1": "417",
+    "tempoChegada2": "824",
+    "comboio": "101",
+    "comboio2": "102",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "LU",
+    "destino": "48",
+    "tempoChegada1": "187",
+    "tempoChegada2": "404",
+    "comboio": "103",
+    "comboio2": "104",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "LU",
+    "destino": "43",
+    "tempoChegada1": "372",
+    "tempoChegada2": "629",
+    "comboio": "105",
+    "comboio2": "106",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "QC",
+    "destino": "48",
+    "tempoChegada1": "181",
+    "tempoChegada2": "570",
+    "comboio": "107",
+    "comboio2": "108",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "QC",
+    "destino": "43",
+    "tempoChegada1": "160",
+    "tempoChegada2": "477",
+    "comboio": "109",
+    "comboio2": "110",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CG",
+    "destino": "48",
+    "tempoChegada1": "154",
+    "tempoChegada2": "499",
+    "comboio": "111",
+    "comboio2": "112",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CG",
+    "destino": "43",
+    "tempoChegada1": "99",
+    "tempoChegada2": "333",
+    "comboio": "113",
+    "comboio2": "114",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CU",
+    "destino": "48",
+    "tempoChegada1": "417",
+    "tempoChegada2": "737",
+    "comboio": "115",
+    "comboio2": "116",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CU",
+    "destino": "43",
+    "tempoChegada1": "387",
+    "tempoChegada2": "590",
+    "comboio": "117",
+    "comboio2": "118",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "EC",
+    "destino": "48",
+    "tempoChegada1": "74",
+    "tempoChegada2": "358",
+    "comboio": "119",
+    "comboio2": "120",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "EC",
+    "destino": "43",
+    "tempoChegada1": "328",
+    "tempoChegada2": "733",
+    "comboio": "121",
+    "comboio2": "122",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CP",
+    "destino": "48",
+    "tempoChegada1": "94",
+    "tempoChegada2": "364",
+    "comboio": "123",
+    "comboio2": "124",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CP",
+    "destino": "43",
+    "tempoChegada1": "285",
+    "tempoChegada2": "575",
+    "comboio": "125",
+    "comboio2": "126",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "SA",
+    "destino": "48",
+    "tempoChegada1": "222",
+    "tempoChegada2": "576",
+    "comboio": "127",
+    "comboio2": "128",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "SA",
+    "destino": "43",
+    "tempoChegada1": "320",
+    "tempoChegada2": "477",
+    "comboio": "129",
+    "comboio2": "130",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "PI",
+    "destino": "48",
+    "tempoChegada1": "236",
+    "tempoChegada2": "440",
+    "comboio": "131",
+    "comboio2": "132",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "PI",
+    "destino": "43",
+    "tempoChegada1": "136",
+    "tempoChegada2": "349",
+    "comboio": "133",
+    "comboio2": "134",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "MP",
+    "destino": "48",
+    "tempoChegada1": "191",
+    "tempoChegada2": "361",
+    "comboio": "135",
+    "comboio2": "136",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "MP",
+    "destino": "43",
+    "tempoChegada1": "349",
+    "tempoChegada2": "746",
+    "comboio": "137",
+    "comboio2": "138",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "RA",
+    "destino": "43",
+    "tempoChegada1": "292",
+    "tempoChegada2": "700",
+    "comboio": "139",
+    "comboio2": "140",
+    "hora": "20270101120000"
+   }
+  ],
+  "azul": [
+   {
+    "stop_id": "RB",
+    "destino": "42",
+    "tempoChegada1": "--",
+    "tempoChegada2": "355",
+    "comboio": "141",
+    "comboio2": "142",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AS",
+    "destino": "42",
+    "tempoChegada1": "309",
+    "tempoChegada2": "701",
+    "comboio": "143",
+    "comboio2": "144",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AS",
+    "destino": "33",
+    "tempoChegada1": "--",
+    "tempoChegada2": "186",
+    "comboio": "145",
+    "comboio2": "146",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AF",
+    "destino": "42",
+    "tempoChegada1": "63",
+    "tempoChegada2": "235",
+    "comboio": "147",
+    "comboio2": "148",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AF",
+    "destino": "33",
+    "tempoChegada1": "--",
+    "tempoChegada2": "313",
+    "comboio": "149",
+    "comboio2": "150",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "PO",
+    "destino": "42",
+    "tempoChegada1": "96",
+    "tempoChegada2": "282",
+    "comboio": "151",
+    "comboio2": "152",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "PO",
+    "destino": "33",
+    "tempoChegada1": "289",
+    "tempoChegada2": "504",
+    "comboio": "153",
+    "comboio2": "154",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CA",
+    "destino": "42",
+    "tempoChegada1": "417",
+    "tempoChegada2": "681",
+    "comboio": "155",
+    "comboio2": "156",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CA",
+    "destino": "33",
+    "tempoChegada1": "329",
+    "tempoChegada2": "586",
+    "comboio": "157",
+    "comboio2": "158",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CM",
+    "destino": "42",
+    "tempoChegada1": "44",
+    "tempoChegada2": "256",
+    "comboio": "159",
+    "comboio2": "160",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "CM",
+    "destino": "33",
+    "tempoChegada1": "409",
+    "tempoChegada2": "600",
+    "comboio": "161",
+    "comboio2": "162",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AH",
+    "destino": "42",
+    "tempoChegada1": "223",
+    "tempoChegada2": "405",
+    "comboio": "163",
+    "comboio2": "164",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AH",
+    "destino": "33",
+    "tempoChegada1": "261",
+    "tempoChegada2": "457",
+    "comboio": "165",
+    "comboio2": "166",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "LA",
+    "destino": "42",
+    "tempoChegada1": "129",
+    "tempoChegada2": "453",
+    "comboio": "167",
+    "comboio2": "168",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "LA",
+    "destino": "33",
+    "tempoChegada1": "212",
+    "tempoChegada2": "630",
+    "comboio": "169",
+    "comboio2": "170",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "JZ",
+    "destino": "42",
+    "tempoChegada1": "185",
+    "tempoChegada2": "419",
+    "comboio": "171",
+    "comboio2": "172",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "JZ",
+    "destino": "33",
+    "tempoChegada1": "--",
+    "tempoChegada2": "151",
+    "comboio": "173",
+    "comboio2": "174",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "PE",
+    "destino": "42",
+    "tempoChegada1": "56",
+    "tempoChegada2": "269",
+    "comboio": "175",
+    "comboio2": "176",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "PE",
+    "destino": "33",
+    "tempoChegada1": "330",
+    "tempoChegada2": "686",
+    "comboio": "177",
+    "comboio2": "178",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "SS",
+    "destino": "42",
+    "tempoChegada1": "361",
+    "tempoChegada2": "770",
+    "comboio": "179",
+    "comboio2": "180",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "SS",
+    "destino": "33",
+    "tempoChegada1": "284",
+    "tempoChegada2": "588",
+    "comboio": "181",
+    "comboio2": "182",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "PA",
+    "destino": "42",
+    "tempoChegada1": "182",
+    "tempoChegada2": "466",
+    "comboio": "183",
+    "comboio2": "184",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "PA",
+    "destino": "33",
+    "tempoChegada1": "246",
+    "tempoChegada2": "590",
+    "comboio": "185",
+    "comboio2": "186",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "MP",
+    "destino": "42",
+    "tempoChegada1": "273",
+    "tempoChegada2": "619",
+    "comboio": "187",
+    "comboio2": "188",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "MP",
+    "destino": "33",
+    "tempoChegada1": "358",
+    "tempoChegada2": "774",
+    "comboio": "189",
+    "comboio2": "190",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AV",
+    "destino": "42",
+    "tempoChegada1": "214",
+    "tempoChegada2": "622",
+    "comboio": "191",
+    "comboio2": "192",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "AV",
+    "destino": "33",
+    "tempoChegada1": "163",
+    "tempoChegada2": "334",
+    "comboio": "193",
+    "comboio2": "194",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "RE",
+    "destino": "42",
+    "tempoChegada1": "373",
+    "tempoChegada2": "714",
+    "comboio": "195",
+    "comboio2": "196",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "RE",
+    "destino": "33",
+    "tempoChegada1": "402",
+    "tempoChegada2": "764",
+    "comboio": "197",
+    "comboio2": "198",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "BC",
+    "destino": "42",
+    "tempoChegada1": "115",
+    "tempoChegada2": "480",
+    "comboio": "199",
+    "comboio2": "200",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "BC",
+    "destino": "33",
+    "tempoChegada1": "386",
+    "tempoChegada2": "752",
+    "comboio": "201",
+    "comboio2": "202",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "TP",
+    "destino": "42",
+    "tempoChegada1": "304",
+    "tempoChegada2": "598",
+    "comboio": "203",
+    "comboio2": "204",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "TP",
+    "destino": "33",
+    "tempoChegada1": "368",
+    "tempoChegada2": "670",
+    "comboio": "205",
+    "comboio2": "206",
+    "hora": "20270101120000"
+   },
+   {
+    "stop_id": "SP",
+    "destino": "33",
+    "tempoChegada1": "128",
+    "tempoChegada2": "463",
+    "comboio": "207",
+    "comboio2": "208",
+    "hora": "20270101120000"
+   }
+  ]
+ }
+}
