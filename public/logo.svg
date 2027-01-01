@@ -1,6 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 48 48">
-  <!-- Timeline: a line with a big station and the next one below -->
-  <path d="M24 3 L24 45" stroke="#ff453a" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-  <circle cx="24" cy="20" r="9" fill="#17181c" stroke="#ff453a" stroke-width="5.5"/>
-  <circle cx="24" cy="40" r="3" fill="#17181c" stroke="#ff453a" stroke-width="3"/>
+  <defs>
+    <linearGradient id="pm-line" gradientUnits="userSpaceOnUse" x1="0" y1="4" x2="0" y2="44">
+      <stop offset="0" stop-color="#ff453a"/>
+      <stop offset="0.36" stop-color="#ffd60a"/>
+      <stop offset="0.68" stop-color="#32d74b"/>
+      <stop offset="1" stop-color="#2f9bff"/>
+    </linearGradient>
+  </defs>
+  <!-- Timeline in the colors of the four lines -->
+  <path d="M24 3 L24 45" stroke="url(#pm-line)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+  <circle cx="24" cy="20" r="9" fill="#17181c" stroke="url(#pm-line)" stroke-width="5.5"/>
+  <circle cx="24" cy="40" r="3" fill="#17181c" stroke="url(#pm-line)" stroke-width="3"/>
 </svg>
