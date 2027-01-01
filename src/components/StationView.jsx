@@ -26,7 +26,7 @@ export default function StationView({ data, nearest }) {
   const stopId = manual ?? nearest?.station.stopId ?? readLastStation()
 
   // Pressing the location button again brings the nearest station back, even after a manual search
-  useEffect(() => { setManual(null); setPickedLine(null) }, [nearest])
+  useEffect(() => { if (nearest) { setManual(null); setPickedLine(null) } }, [nearest])
 
   useEffect(() => {
     if (!stopId) return

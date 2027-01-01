@@ -11,7 +11,7 @@ function track(event) {
   window.goatcounter?.count({ path: event, title: event, event: true })
 }
 
-export default function BottomPanel({ global, lineFocus, onStationChange, view, theme, onCycleTheme, data, lineStatus, loading, onRefresh, nearestStation, onLocate, locating, geoError }) {
+export default function BottomPanel({ global, lineFocus, onStationChange, view, theme, onCycleTheme, data, lineStatus, loading, onRefresh, nearestStation, onLocate, onResetLocation, locating, geoError }) {
   const [showAbout, setShowAbout] = useState(false)
   const [showGeoHelp, setShowGeoHelp] = useState(false)
 
@@ -50,8 +50,8 @@ export default function BottomPanel({ global, lineFocus, onStationChange, view, 
           <button className="about-btn" onClick={onCycleTheme} title={`Tema: ${theme}`}>{THEME_ICONS[theme]}</button>
           <button
             className={`about-btn${nearestStation ? " about-btn--active" : ""}${geoError ? " about-btn--error" : ""}${locating ? " locating" : ""}`}
-            onClick={() => geoError ? setShowGeoHelp(true) : onLocate()}
-            title="Ir para a minha localização"
+            onClick={() => geoError ? setShowGeoHelp(true) : nearestStation ? onResetLocation() : onLocate()}
+            title={nearestStation ? "Tirar a minha localização" : "Ir para a minha localização"}
           >
             {locating ? "..." : geoError ? "!" : <svg viewBox="-24 -34 48 68" width="16" height="16"><path d="M0-30c-11 0-20 9-20 20C-20 1 0 30 0 30S20 1 20-10C20-21 11-30 0-30z" fill="currentColor" /><circle cx="0" cy="-10" r="8" fill="var(--color-surface)" /></svg>}
           </button>

@@ -79,6 +79,12 @@ export default function App() {
     geo.locate()
   }, [geo.locate])
 
+  // Deselect the location: the highlights that came from it go away
+  const handleResetLocation = useCallback(() => {
+    track('locate-clear')
+    geo.clear()
+  }, [geo.clear])
+
   // A new location (the user pressed the button again) re-centers the global map on the nearest station
   useEffect(() => {
     if (geo.nearest) setPendingZoom({ x: geo.nearest.station.x, y: geo.nearest.station.y })
@@ -122,7 +128,7 @@ export default function App() {
           onOpenLine={openLine}
         />
       )}
-      <BottomPanel global={showGlobal} lineFocus={lineFocus} onStationChange={(lineId, stopId) => { navStation.current = { lineId, stopId } }} view={view} theme={theme} onCycleTheme={cycleTheme} data={data} lineStatus={lineStatus} loading={loading} onRefresh={refresh} nearestStation={geo.nearest} onLocate={handleLocate} locating={geo.locating} geoError={geo.error} />
+      <BottomPanel global={showGlobal} lineFocus={lineFocus} onStationChange={(lineId, stopId) => { navStation.current = { lineId, stopId } }} view={view} theme={theme} onCycleTheme={cycleTheme} data={data} lineStatus={lineStatus} loading={loading} onRefresh={refresh} nearestStation={geo.nearest} onLocate={handleLocate} onResetLocation={handleResetLocation} locating={geo.locating} geoError={geo.error} />
     </>
   )
 }
