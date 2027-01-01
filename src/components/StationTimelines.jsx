@@ -1,9 +1,10 @@
 import { useState } from "react"
+import TrainIcon from "./TrainIcon"
 import { lines } from "../data/lines"
 import { DESTINATIONS } from "../constants"
 import { isAtStation, formatTime, shortName } from "../utils"
 
-function getStationEntry(data, lineId, stopId, dir, isTerminal) {
+export function getStationEntry(data, lineId, stopId, dir, isTerminal) {
   const entries = data[lineId]
   const dest = DESTINATIONS[lineId]
   if (!entries || !dest) return null
@@ -35,27 +36,20 @@ function getStoppedStations(data, lineId) {
   return stopped.length > 0 ? stopped.join(", ") : "—"
 }
 
-function renderIndicator(entry, arrow) {
-  if (!entry) return <td className="coord-indicator" />
-  const tempo = entry.tempoChegada1
-  const atStn = isAtStation(tempo)
-  const secs = typeof tempo === "number" ? tempo : parseInt(tempo, 10)
-  const near = !atStn && !isNaN(secs) && secs <= 60
-  if (atStn) return <td className="coord-indicator"><span className="coord-train coord-train--stopped">{arrow}</span></td>
-  if (near) return <td className="coord-indicator"><span className="coord-train coord-train--near">{arrow}</span></td>
-  return <td className="coord-indicator" />
-}
-
+// Stopped at the station: filled pill with a train. Arriving (<= 60s): outlined pill with the time.
 function renderTimeCell(t, isPrimary, comboio) {
-  if (t == null) return <td className={`coord-num${isPrimary ? " coord-primary" : " coord-secondary"}`}>—</td>
+  const cls = `coord-num${isPrimary ? " coord-primary" : " coord-secondary"}`
+  if (t == null) return <td className={cls}>—</td>
   const atStn = isAtStation(t)
-  const cls = `coord-num${isPrimary ? " coord-primary" : " coord-secondary"}${atStn ? " coord-here" : ""}`
+  const secs = typeof t === "number" ? t : parseInt(t, 10)
+  const near = isPrimary && !atStn && !isNaN(secs) && secs <= 60
   const label = comboio ? <span className="coord-train-id">{comboio}</span> : null
-  if (atStn) return <td className={cls}>{label}stop</td>
-  return <td className={cls}>{label}{formatTime(t) ?? "—"}</td>
+  if (atStn) return <td className={cls}>{label}<span className="coord-pill coord-pill--stopped"><TrainIcon /></span></td>
+  const time = formatTime(t) ?? "—"
+  return <td className={cls}>{label}{near ? <span className="coord-pill coord-pill--near">{time}</span> : time}</td>
 }
 
-function terminalName(lineId, dir) {
+export function terminalName(lineId, dir) {
   const label = DESTINATIONS[lineId][dir].label
   const station = lines[lineId].stations.find(s => s.stopId === label)
   return station ? station.name : label
@@ -64,20 +58,22 @@ function terminalName(lineId, dir) {
 function renderLineTable(data, lineId, stations) {
   return (
     <table>
+      <colgroup>
+        <col className="coord-col-station" />
+        <col className="coord-col-next" /><col /><col className="coord-col-next" /><col />
+      </colgroup>
       <thead>
         <tr>
           <th />
-          <th className="coord-group-header" colSpan={3}>{terminalName(lineId, "a")}</th>
-          <th className="coord-group-header" colSpan={3}>{terminalName(lineId, "b")}</th>
+          <th className="coord-group-header" colSpan={2}><span className="coord-dir">▼</span> {terminalName(lineId, "a")}</th>
+          <th className="coord-group-header" colSpan={2}><span className="coord-dir">▲</span> {terminalName(lineId, "b")}</th>
         </tr>
         <tr className="coord-sub-row">
           <th className="coord-sub-header">Estação</th>
-          <th className="coord-sub-header" />
-          <th className="coord-sub-header">1º</th>
-          <th className="coord-sub-header coord-secondary">2º</th>
-          <th className="coord-sub-header" />
-          <th className="coord-sub-header">1º</th>
-          <th className="coord-sub-header coord-secondary">2º</th>
+          <th className="coord-sub-header">Próximo</th>
+          <th className="coord-sub-header coord-secondary">Depois</th>
+          <th className="coord-sub-header">Próximo</th>
+          <th className="coord-sub-header coord-secondary">Depois</th>
         </tr>
       </thead>
       <tbody>
@@ -89,38 +85,35 @@ function renderLineTable(data, lineId, stations) {
           return (
             <tr key={s.stopId}>
               <td className="coord-station" title={s.name}>{shortName(s.name)}</td>
-              {renderIndicator(eA, "▼")}
               {renderTimeCell(isTerminalA ? undefined : eA?.tempoChegada1, true, eA?.comboio)}
               {renderTimeCell(isTerminalA ? undefined : eA?.tempoChegada2, false, eA?.comboio2)}
-              {renderIndicator(eB, "▲")}
               {renderTimeCell(isTerminalB ? undefined : eB?.tempoChegada1, true, eB?.comboio)}
               {renderTimeCell(isTerminalB ? undefined : eB?.tempoChegada2, false, eB?.comboio2)}
             </tr>
           )
         })}
       </tbody>
-      <tfoot>
-        <tr className="coord-sub-row">
-          <th className="coord-sub-header">Estação</th>
-          <th className="coord-sub-header" />
-          <th className="coord-sub-header">1º</th>
-          <th className="coord-sub-header coord-secondary">2º</th>
-          <th className="coord-sub-header" />
-          <th className="coord-sub-header">1º</th>
-          <th className="coord-sub-header coord-secondary">2º</th>
-        </tr>
-        <tr>
-          <th />
-          <th className="coord-group-header" colSpan={3}>{terminalName(lineId, "a")}</th>
-          <th className="coord-group-header" colSpan={3}>{terminalName(lineId, "b")}</th>
-        </tr>
-      </tfoot>
     </table>
   )
 }
 
-export default function StationTimelines({ data, lineStatus, loading, expanded, visibleLines }) {
-  const [showSecondary, setShowSecondary] = useState(false)
+const OPEN_KEY = "open_lines"
+
+function readOpen() {
+  try { return new Set(JSON.parse(localStorage.getItem(OPEN_KEY)) || []) } catch { return new Set() }
+}
+
+export default function StationTimelines({ data, lineStatus, loading, expanded }) {
+  const [open, setOpen] = useState(readOpen)
+
+  const toggle = (lineId) => {
+    setOpen(prev => {
+      const next = new Set(prev)
+      if (!next.delete(lineId)) next.add(lineId)
+      try { localStorage.setItem(OPEN_KEY, JSON.stringify([...next])) } catch { /* storage unavailable */ }
+      return next
+    })
+  }
 
   if (!expanded) {
     return (
@@ -139,28 +132,30 @@ export default function StationTimelines({ data, lineStatus, loading, expanded, 
   return (
     <>
       <div className="coord-legend">
-        <span><span className="coord-train coord-train--stopped">▼▲</span> na estação</span>
-        <span><span className="coord-train coord-train--near">▼▲</span> a chegar</span>
-        <span className="coord-legend-stop">stop = parado</span>
-        <button className="coord-secondary-toggle" onClick={() => setShowSecondary(s => !s)}>
-          {showSecondary ? "−" : "+"} 2º
-        </button>
+        <span><span className="coord-pill coord-pill--stopped"><TrainIcon /></span> parado</span>
+        <span><span className="coord-pill coord-pill--near">0:45</span> a chegar</span>
       </div>
-      <div className={`coord-lines-stack${showSecondary ? " show-secondary" : ""}`}>
-        {(visibleLines ? [...visibleLines].filter(id => lines[id]).map(id => [id, lines[id]]) : Object.entries(lines)).map(([lineId, line]) => {
+      <div className="coord-lines-stack">
+        {Object.entries(lines).map(([lineId, line]) => {
           return (
-            <div key={lineId} className="coord-line" style={{ '--line-color': line.color }}>
-              <div className="coord-line-header">
+            <div key={lineId} className={`coord-line${open.has(lineId) ? "" : " coord-line--collapsed"}`} style={{ '--line-color': line.color, '--line-solid': line.solid }}>
+              <div
+                className="coord-line-header"
+                role="button"
+                tabIndex={0}
+                aria-expanded={open.has(lineId)}
+                onClick={() => toggle(lineId)}
+                onKeyDown={(e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(lineId) } }}
+              >
                 <h3 style={{ color: line.color }}>
                   {line.label}
-                  {lineStatus && (
-                    <span className={`line-status-tag${lineStatus[lineId]?.trim() !== "Ok" ? " line-status-tag--warn" : ""}`}>
-                      {lineStatus[lineId]?.trim() || "—"}
-                    </span>
+                  {lineStatus?.[lineId]?.trim() && lineStatus[lineId].trim() !== "Ok" && (
+                    <span className="line-status-tag line-status-tag--warn">{lineStatus[lineId].trim()}</span>
                   )}
                 </h3>
+                <svg className="coord-line-chevron" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6l5 5 5-5" /></svg>
               </div>
-              {renderLineTable(data, lineId, line.stations)}
+              {open.has(lineId) && renderLineTable(data, lineId, line.stations)}
             </div>
           )
         })}

@@ -1,4 +1,4 @@
-export default function Station({ station, lineId, color, index, onHover, hideLabel, defaultSide, shortLabels, isExpanded, onToggleExpand, isNearest }) {
+export default function Station({ station, lineId, color, index, onHover, hideLabel, defaultSide, isExpanded, onSelect, isNearest }) {
   const side = station.labelPos || defaultSide || (index % 2 !== 0 ? "above" : "below")
 
   const tickStart = 280
@@ -50,16 +50,15 @@ export default function Station({ station, lineId, color, index, onHover, hideLa
   }
 
   return (
-    <g className="station-group" onClick={() => onToggleExpand?.(`${lineId}:${station.stopId}`)} style={{ cursor: onToggleExpand ? "pointer" : undefined }}>
+    <g className="station-group" onClick={() => onSelect?.(station.stopId)} style={{ cursor: onSelect ? "pointer" : undefined }}>
+      <circle cx={station.x} cy={station.y} r={190} fill="transparent" />
       <circle
         cx={station.x}
         cy={station.y}
-        r={80}
-        fill="var(--color-bg)"
+        r={84}
         stroke={color}
-        strokeWidth={30}
+        strokeWidth={36}
         className="station-circle"
-        style={{ filter: "brightness(0.5)" }}
         data-id={station.stopId}
         data-line={lineId}
         onMouseEnter={() => onHover?.({ station, lineId })}
@@ -70,14 +69,14 @@ export default function Station({ station, lineId, color, index, onHover, hideLa
           <line
             {...tickProps}
             stroke={color}
-            strokeWidth={20}
-            opacity={0.5}
+            strokeWidth={14}
+            opacity={0.35}
           />
           <text
             {...labelProps}
             className={`station-label${isExpanded || isNearest ? " station-label--active" : ""}`}
           >
-            {shortLabels ? (station.stopId || station.name) : station.name}
+            {station.name}
           </text>
         </>
       )}

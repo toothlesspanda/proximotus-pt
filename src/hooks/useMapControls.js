@@ -170,6 +170,26 @@ export function useMapControls() {
     setViewBox({ x: svgX - w / 2, y: svgY - h / 2, w, h })
   }, [])
 
+  // Slide the map so (svgX, svgY) ends up in the center, keeping the current zoom.
+  // It re-centers on every frame with the live size, so it also works while the container is resizing.
+  const panTo = useCallback((svgX, svgY, duration = 320) => {
+    const from = viewBoxRef.current
+    const startX = from.x + from.w / 2
+    const startY = from.y + from.h / 2
+    const t0 = performance.now()
+    const frame = (now) => {
+      const k = Math.min(1, (now - t0) / duration)
+      const ease = 1 - Math.pow(1 - k, 3)
+      setViewBox((vb) => ({
+        ...vb,
+        x: startX + (svgX - startX) * ease - vb.w / 2,
+        y: startY + (svgY - startY) * ease - vb.h / 2,
+      }))
+      if (k < 1) requestAnimationFrame(frame)
+    }
+    requestAnimationFrame(frame)
+  }, [])
+
   viewBoxRef.current = viewBox
 
   const handlers = useMemo(() => ({
@@ -177,5 +197,5 @@ export function useMapControls() {
     onTouchStart, onTouchMove, onTouchEnd,
   }), [onMouseDown, onMouseMove, onMouseUp, onTouchStart, onTouchMove, onTouchEnd])
 
-  return { viewBox, containerRef, handlers, onWheel, zoomIn, zoomOut, zoomReset, zoomToPoint }
+  return { viewBox, containerRef, handlers, onWheel, zoomIn, zoomOut, zoomReset, zoomToPoint, panTo }
 }

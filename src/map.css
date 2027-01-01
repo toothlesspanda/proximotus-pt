@@ -25,98 +25,66 @@
   height: 100%;
 }
 
-/* Stations */
+/* Stations: small rings on the line, like the timeline nodes */
 .station-circle {
   cursor: pointer;
-  transition: r 0.15s ease, stroke-width 0.15s ease, stroke-opacity 0.15s ease;
-  stroke-opacity: 0;
+  fill: var(--color-bg);
+  transition: r 0.15s ease, stroke-width 0.15s ease;
 }
 
 .station-circle:hover {
-  r: 120;
-  stroke-opacity: 0.4;
+  r: 105;
 }
 
 .station-label {
   font-size: 160px;
   fill: var(--color-text-muted);
-  opacity: 0.35;
   pointer-events: none;
   user-select: none;
   font-weight: 500;
-  letter-spacing: 0.2px;
-  transition: opacity 0.15s ease, fill 0.15s ease;
+  transition: fill 0.15s ease;
 }
 
 .station-group:hover .station-label,
 .station-label--active {
   fill: var(--color-text);
-  opacity: 1;
   font-weight: 700;
 }
 
 .interchange-label {
-  fill: #fff;
+  fill: var(--color-text);
   font-weight: 600;
 }
 
-/* Line tracks */
+/* Lines: one clean stroke, with subtle direction chevrons on each side */
 .line-path {
   fill: none;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-.line-path-border {
-  stroke-width: 560;
-  opacity: 0.3;
-  filter: brightness(0.5);
-}
+.line-stroke { stroke-width: 72; }
 
-.line-track {
-  stroke-width: 167;
-  opacity: 0.9;
-  stroke-linecap: round;
-}
-
-.line-track-arrow {
-  fill: var(--color-accent);
-  opacity: 0.8;
-}
-
-.track-arrows {
-  font-size: 200px;
-  font-weight: 900;
+.line-chevron {
+  font-size: 130px;
+  font-weight: 700;
   fill: currentColor;
-  opacity: 0.4;
-  filter: brightness(0.5);
+  opacity: 0.5;
   pointer-events: none;
   user-select: none;
   dominant-baseline: central;
   text-anchor: middle;
 }
 
-/* Trains */
+/* Trains: outlined pill while moving, filled pill when stopped (like the tables) */
 .train-marker {
-  filter: drop-shadow(0 0 4px rgba(255,255,255,0.5));
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.35));
 }
-.train-body { fill: var(--color-train-fill); stroke: currentColor; stroke-width: 10; }
+.train-body { fill: var(--color-train-fill); stroke: currentColor; stroke-width: 26; }
 .train-arrow { fill: currentColor; }
-.train-marker--stopped .train-body { fill: var(--color-train-stopped-fill); stroke: var(--color-train-stopped-stroke); stroke-width: 16; }
-.train-marker--stopped .train-arrow { fill: var(--color-train-stopped-stroke); }
-.train-label { fill: currentColor; font-weight: 700; pointer-events: none; }
-
-/* Station time badges */
-.station-times-layer { pointer-events: all; }
-.badge-bg { fill: var(--color-badge-bg); stroke: var(--color-badge-border); stroke-width: 4; }
-.badge-bg--expanded { fill: var(--color-badge-bg); }
-.badge-label { font-size: 60px; font-weight: 600; fill: var(--color-badge-muted); }
-.badge-value { font-size: 70px; font-weight: 700; font-family: monospace; fill: var(--color-badge-text); }
-.badge-value--stopped { fill: var(--color-stopped); }
-.badge-dir { font-size: 60px; font-weight: 700; }
-.badge-dim { font-size: 50px; font-weight: 500; fill: var(--color-badge-dim); }
-.badge-toggle { font-size: 70px; font-weight: 700; fill: var(--color-badge-muted); text-anchor: middle; }
-.badge-separator { stroke: var(--color-badge-dim); stroke-width: 3; }
+.train-marker--stopped .train-body { fill: var(--line-solid); stroke: none; }
+.train-marker--stopped .train-arrow { fill: var(--line-ink); }
+.train-label { display: none; } /* train numbers hidden, like in the tables */
 
 /* Location marker */
 .location-dot {
@@ -137,32 +105,19 @@
   right: 16px;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-
-@media (max-width: 768px) {
-  .controls {
-    bottom: 12px;
-    right: 12px;
-    gap: 4px;
-  }
-  .controls button {
-    width: 40px;
-    height: 40px;
-    font-size: 1.1rem;
-    backdrop-filter: blur(8px);
-    background: rgba(22, 33, 62, 0.85);
-  }
+  gap: 8px;
 }
 
 .controls button {
   width: 44px;
   height: 44px;
-  border: 1px solid var(--color-border-light);
+  border: none;
   background: var(--color-surface);
   color: var(--color-text);
-  border-radius: 8px;
+  border-radius: 50%;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.25);
   cursor: pointer;
+  font-family: inherit;
   font-size: 1.2rem;
   display: flex;
   align-items: center;
@@ -170,5 +125,34 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.controls button:hover { background: var(--color-border); }
-.controls button.active { background: rgba(255,255,255,0.2); border-color: rgba(255,255,255,0.4); }
+.controls button:hover { background: var(--color-border-light); }
+
+.controls button.active { background: var(--color-line-azul); color: #fff; }
+
+@media (max-width: 768px) {
+  .controls { bottom: 12px; right: 12px; gap: 6px; }
+  .controls button { width: 40px; height: 40px; font-size: 1.1rem; }
+}
+
+
+/* Bottom section of the global map: times of the tapped station */
+.map-wrap { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.station-sheet {
+  flex-shrink: 0;
+  max-height: 42%;
+  overflow-y: auto;
+  width: calc(100% - 24px);
+  max-width: 520px;
+  margin: 0 auto 8px;
+  padding: 14px 16px 12px;
+  border-radius: 22px;
+  background: var(--color-surface);
+  box-shadow: 0 2px 14px rgba(0,0,0,0.25);
+}
+.sheet-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+.sheet-title h3 { font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+.sheet-close { background: none; border: none; padding: 0 4px; color: var(--color-text-muted); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+.sheet-line { padding: 10px 0; }
+.sheet-line + .sheet-line { border-top: 1px solid var(--color-border); }
+.sheet-line-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; font-size: 0.9rem; }
+.sheet-link { margin-left: auto; background: none; border: none; padding: 0; color: var(--color-line-azul); font-family: inherit; font-size: 0.8rem; font-weight: 600; cursor: pointer; }

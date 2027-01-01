@@ -1,60 +1,53 @@
 import { useState, useEffect } from "react"
-import { lines } from "../data/lines"
+import StationView from "./StationView"
 import StationTimelines from "./StationTimelines"
-import TripPlanner from "./TripPlanner"
+import LineView from "./line/LineView"
 
 const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent)
+
+const THEME_ICONS = { dark: "☽", light: "☀" }
 
 function track(event) {
   window.goatcounter?.count({ path: event, title: event, event: true })
 }
 
-export default function BottomPanel({ data, lineStatus, loading, onRefresh, visibleLines, onToggleLine, nearestStation, onLocate, onResetLocation, locating, geoError }) {
-  const [expanded, setExpanded] = useState(false)
+export default function BottomPanel({ global, lineFocus, onStationChange, view, theme, onCycleTheme, data, lineStatus, loading, onRefresh, nearestStation, onLocate, onResetLocation, locating, geoError }) {
   const [showAbout, setShowAbout] = useState(false)
   const [showGeoHelp, setShowGeoHelp] = useState(false)
-
-  useEffect(() => {
-    if (nearestStation) setExpanded(true)
-  }, [nearestStation])
 
   useEffect(() => {
     if (geoError) setShowGeoHelp(true)
   }, [geoError])
 
   return (
-    <div className="info-panel">
-      <div className="info-panel-body">
-        <TripPlanner nearestStation={nearestStation} data={data} />
-        <StationTimelines data={data} lineStatus={lineStatus} loading={loading} expanded={expanded} visibleLines={visibleLines} />
-      </div>
+    <div className={`info-panel${global ? "" : " info-panel--full"}`}>
+      {view === "station" && (
+        <div className="info-panel-body">
+          <StationView data={data} nearest={nearestStation} locating={locating} onLocate={onLocate} />
+        </div>
+      )}
+
+      {view === "times" && (
+        <div className="info-panel-body">
+          <StationTimelines data={data} lineStatus={lineStatus} loading={loading} expanded />
+        </div>
+      )}
+
+      {view === "map" && !global && (
+        <div className="info-panel-body">
+          <LineView data={data} focus={lineFocus} nearest={nearestStation} onStationChange={onStationChange} />
+        </div>
+      )}
 
       <div className="info-panel-header">
         <div className="info-panel-title">
           <button className={`logo-btn${showAbout ? " about-btn--active" : ""}`} onClick={() => { track('about'); setShowAbout(a => !a) }} title="Sobre">
             <img src="/logo.svg" alt="PM" width="24" height="24" />
           </button>
-          <button
-            className="info-panel-toggle"
-            onClick={() => { track('panel-toggle'); setExpanded((e) => !e) }}
-          >
-            <span className={`info-panel-arrow ${expanded ? "info-panel-arrow--open" : ""}`}>&#9650;</span>
-            Próximos comboios
-          </button>
           <button className="refresh-btn" onClick={onRefresh} title="Atualizar"><span className={loading ? "refresh-icon refresh-icon--loading" : "refresh-icon"}>&#8635;</span></button><span className="refresh-hint">atualiza a cada 15s</span>
         </div>
         <div className="info-panel-right">
-          <div className="legend">
-            {Object.entries(lines).map(([lineId, line]) => (
-              <button
-                key={lineId}
-                className={`legend-item ${visibleLines.has(lineId) ? "" : "legend-item--hidden"}`}
-                onClick={() => onToggleLine(lineId)}
-              >
-                <div className="legend-dot" style={{ background: line.color }} />
-              </button>
-            ))}
-          </div>
+          <button className="about-btn" onClick={onCycleTheme} title={`Tema: ${theme}`}>{THEME_ICONS[theme]}</button>
           <button
             className={`about-btn${nearestStation ? " about-btn--active" : ""}${geoError ? " about-btn--error" : ""}${locating ? " locating" : ""}`}
             onClick={() => geoError ? setShowGeoHelp(true) : nearestStation ? onResetLocation() : onLocate()}

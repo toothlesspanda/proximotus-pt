@@ -1,47 +1,77 @@
-import { useState, useEffect, useCallback } from "react"
-import { lines } from "./data/lines"
+import { useState, useEffect, useCallback, useRef } from "react"
 import { useMetroData } from "./hooks/useMetroData"
 import { useGeolocation } from "./hooks/useGeolocation"
 import MetroMap from "./components/MetroMap"
 import BottomPanel from "./components/BottomPanel"
+import { findStation } from "./data/lines"
 
-const THEMES = ["dark", "light", "high-contrast"]
+const THEMES = ["dark", "light"]
+const VIEWS = ["station", "times", "map"]
 
 function track(event) {
   window.goatcounter?.count({ path: event, title: event, event: true })
 }
 
 export default function App() {
-  const [visibleLines, setVisibleLines] = useState(
-    new Set(Object.keys(lines)),
-  )
-  const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "dark")
-  const { data, lineStatus, loading, refresh } = useMetroData()
+  const [theme, setTheme] = useState(() => {
+    const saved = localStorage.getItem("theme")
+    return THEMES.includes(saved) ? saved : "dark"
+  })
+  const [view, setView] = useState(() => {
+    const saved = localStorage.getItem("view")
+    return VIEWS.includes(saved) ? saved : "station"
+  })
+  const { data, lineStatus, loading, loaded, error, refresh } = useMetroData()
   const geo = useGeolocation()
   const [zoomToPointFn, setZoomToPointFn] = useState(null)
+  const [lineFocus, setLineFocus] = useState(null)
+  const [mapMode, setMapMode] = useState("nav") // "nav": station-by-station navigation, "global": SVG overview
+  const [pendingZoom, setPendingZoom] = useState(null)
+  const navStation = useRef(null) // station currently centered in the navigation
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme)
     localStorage.setItem("theme", theme)
   }, [theme])
 
+  useEffect(() => {
+    localStorage.setItem("view", view)
+  }, [view])
+
+  const changeView = (next) => {
+    track(`view-${next}`)
+    if (next !== "map") setLineFocus(null)
+    setView(next)
+  }
+
+  const showGlobal = view === "map" && mapMode === "global"
+
+  // Global map -> station navigation, opened at that station
+  const openLine = (lineId, stopId) => {
+    setLineFocus({ lineId, stopId })
+    setMapMode("nav")
+  }
+
+  // Switch between the station navigation and the global map (centered on the current station)
+  const changeMapMode = (next) => {
+    if (next === mapMode) return
+    if (next === "global") {
+      const current = navStation.current && findStation(navStation.current.lineId, navStation.current.stopId)
+      if (current) setPendingZoom({ x: current.x, y: current.y })
+    }
+    setMapMode(next)
+  }
+
+  useEffect(() => {
+    if (!showGlobal || !pendingZoom || !zoomToPointFn) return
+    zoomToPointFn(pendingZoom.x, pendingZoom.y, 0.3)
+    setPendingZoom(null)
+  }, [showGlobal, pendingZoom, zoomToPointFn])
+
   const cycleTheme = () => {
     const next = THEMES[(THEMES.indexOf(theme) + 1) % THEMES.length]
     track(`theme-${next}`)
     setTheme(next)
-  }
-
-  const toggleLine = (lineId) => {
-    track(`toggle-line-${lineId}`)
-    setVisibleLines((prev) => {
-      const next = new Set(prev)
-      if (next.has(lineId)) {
-        next.delete(lineId)
-      } else {
-        next.add(lineId)
-      }
-      return next
-    })
   }
 
   const handleLocate = useCallback(() => {
@@ -51,37 +81,55 @@ export default function App() {
 
   useEffect(() => {
     if (!geo.nearest) return
-    const { station, lines: matchedLines } = geo.nearest
+    const { station } = geo.nearest
     if (zoomToPointFn) {
       zoomToPointFn(station.x, station.y)
     }
-    setVisibleLines(matchedLines)
   }, [geo.nearest, zoomToPointFn])
 
   const handleResetLocation = useCallback(() => {
     geo.clear()
-    setVisibleLines(new Set(Object.keys(lines)))
   }, [geo.clear])
-
-  const hasData = Object.keys(data).length > 0
 
   return (
     <>
-      {!hasData && (
+      {error && (
+        <div className="loading-toast status-toast">
+          <span>Dados indisponíveis de momento</span>
+          <button onClick={refresh} disabled={loading}>{loading ? "A tentar..." : "Tentar de novo"}</button>
+        </div>
+      )}
+      {!loaded && !error && (
         <div className="loading-toast">
           <div className="loading-spinner" />
           <span>A carregar...</span>
         </div>
       )}
-      <MetroMap
-        visibleLines={visibleLines}
-        metroData={data}
-        theme={theme}
-        onCycleTheme={cycleTheme}
-        nearestStation={geo.nearest}
-        setZoomToPointFn={setZoomToPointFn}
-      />
-      <BottomPanel data={data} lineStatus={lineStatus} loading={loading} onRefresh={refresh} visibleLines={visibleLines} onToggleLine={toggleLine} nearestStation={geo.nearest} onLocate={handleLocate} onResetLocation={handleResetLocation} locating={geo.locating} geoError={geo.error} />
+      <div className="view-bar">
+        <div className="view-toggle" role="tablist">
+          {[["station", "Estação"], ["times", "Linhas"], ["map", "Mapa"]].map(([id, label]) => (
+            <button key={id} role="tab" aria-selected={view === id} className={`view-toggle-btn${view === id ? " view-toggle-btn--active" : ""}`} onClick={() => changeView(id)}>{label}</button>
+          ))}
+        </div>
+      </div>
+      {view === "map" && (
+        <div className="view-bar view-bar--sub">
+          <div className="view-toggle view-toggle--sub" role="tablist">
+            {[["nav", "Timeline"], ["global", "Global"]].map(([id, label]) => (
+              <button key={id} role="tab" aria-selected={mapMode === id} className={`view-toggle-btn${mapMode === id ? " view-toggle-btn--active" : ""}`} onClick={() => changeMapMode(id)}>{label}</button>
+            ))}
+          </div>
+        </div>
+      )}
+      {showGlobal && (
+        <MetroMap
+          metroData={data}
+          nearestStation={geo.nearest}
+          setZoomToPointFn={setZoomToPointFn}
+          onOpenLine={openLine}
+        />
+      )}
+      <BottomPanel global={showGlobal} lineFocus={lineFocus} onStationChange={(lineId, stopId) => { navStation.current = { lineId, stopId } }} view={view} theme={theme} onCycleTheme={cycleTheme} data={data} lineStatus={lineStatus} loading={loading} onRefresh={refresh} nearestStation={geo.nearest} onLocate={handleLocate} onResetLocation={handleResetLocation} locating={geo.locating} geoError={geo.error} />
     </>
   )
 }

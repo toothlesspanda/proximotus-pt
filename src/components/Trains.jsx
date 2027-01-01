@@ -76,11 +76,10 @@ function getTrainPositions(lineId, entries) {
   })
 }
 
-export default function Trains({ metroData, visibleLines }) {
+export default function Trains({ metroData }) {
   const allTrains = []
 
   for (const lineId of Object.keys(lines)) {
-    if (!visibleLines.has(lineId)) continue
     const positions = getTrainPositions(lineId, metroData[lineId])
     allTrains.push(...positions)
   }
@@ -90,20 +89,20 @@ export default function Trains({ metroData, visibleLines }) {
       {allTrains.map((train) => {
         const scale = train.order === 0 ? 1 : train.order === 1 ? 0.65 : 0.45
         const opacity = train.order === 0 ? 1 : train.order === 1 ? 0.6 : 0.35
-        const baseW = train.atStation ? 350 : 300
-        const baseH = train.atStation ? 210 : 190
+        const baseW = train.atStation ? 290 : 250
+        const baseH = train.atStation ? 150 : 130
         const trainW = baseW * scale
         const trainH = baseH * scale
         const color = lines[train.lineId].color
         const stopped = train.atStation && train.order === 0
         return (
-          <g key={train.trainId} className={`train-marker${stopped ? " train-marker--stopped" : ""}`} style={{ color }} opacity={opacity} transform={`translate(${train.x},${train.y}) rotate(${train.angle})`}>
+          <g key={train.trainId} className={`train-marker${stopped ? " train-marker--stopped" : ""}`} style={{ color, "--line-solid": lines[train.lineId].solid }} opacity={opacity} transform={`translate(${train.x},${train.y}) rotate(${train.angle})`}>
             <rect
               x={-trainW / 2}
               y={-trainH / 2}
               width={trainW}
               height={trainH}
-              rx={20 * scale}
+              rx={65 * scale}
               className="train-body"
             />
             <polygon
