@@ -336,6 +336,7 @@ button { -webkit-tap-highlight-color: transparent; transition: background 0.15s 
 .coord-lines-stack {
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-start; /* a collapsed card must not stretch to the tallest one in its row */
   gap: 16px;
   padding: 8px 16px 20px;
 }
@@ -401,6 +402,10 @@ button { -webkit-tap-highlight-color: transparent; transition: background 0.15s 
 .coord-train-id { display: none; } /* train numbers hidden for now */
 .coord-primary { font-weight: 600; }
 .coord-secondary { opacity: 0.6; }
+/* The line(s) of the nearest station, and its row */
+.coord-line--here { box-shadow: 0 0 0 2px color-mix(in srgb, var(--line-color) 65%, transparent); }
+.coord-line tbody tr.coord-row--here { background: color-mix(in srgb, var(--line-color) 20%, transparent); }
+.coord-row--here .coord-station { font-weight: 700; }
 .coord-train-icon { display: block; }
 .coord-pill {
   display: inline-flex; align-items: center; justify-content: center;

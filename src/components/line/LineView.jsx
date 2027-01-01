@@ -17,6 +17,18 @@ export default function LineView({ data, focus, nearest, onStationChange }) {
   const { pos, goTo, jump } = useStationCamera(stageRef, line.stations.length, indexOfStop(lineId, focus?.stopId ?? nearest?.station.stopId))
   const station = line.stations[Math.min(line.stations.length - 1, Math.max(0, Math.round(pos)))]
 
+  // A new location (button pressed again) moves the timeline to the nearest station; not on mount,
+  // so opening the timeline from the global map keeps the station that was tapped there
+  const seenNearest = useRef(nearest)
+  useEffect(() => {
+    if (nearest === seenNearest.current) return
+    seenNearest.current = nearest
+    if (!nearest) return
+    const { lineId: l, stopId: s } = nearest.station
+    if (l === lineId) goTo(indexOfStop(l, s))
+    else { setLineId(l); jump(indexOfStop(l, s)) }
+  }, [nearest])
+
   // The app needs to know where we are to center the global map on it
   useEffect(() => { onStationChange?.(lineId, station.stopId) }, [lineId, station.stopId])
 

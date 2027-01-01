@@ -17,13 +17,16 @@ function readLastStation() {
   try { return localStorage.getItem(LAST_KEY) } catch { return null }
 }
 
-export default function StationView({ data, nearest, locating, onLocate }) {
+export default function StationView({ data, nearest }) {
   const [manual, setManual] = useState(null)
   const [pickedLine, setPickedLine] = useState(null)
   const [tripOpen, setTripOpen] = useState(false)
   const [trip, setTrip] = useState({ name: "", stopId: "" })
 
   const stopId = manual ?? nearest?.station.stopId ?? readLastStation()
+
+  // Pressing the location button again brings the nearest station back, even after a manual search
+  useEffect(() => { setManual(null); setPickedLine(null) }, [nearest])
 
   useEffect(() => {
     if (!stopId) return
@@ -45,11 +48,6 @@ export default function StationView({ data, nearest, locating, onLocate }) {
         placeholder="Procurar estação…"
         onChange={(_name, id) => { setManual(id); setPickedLine(null) }}
       />
-      <button
-        className={`about-btn${locating ? " locating" : ""}`}
-        title="Estação mais próxima"
-        onClick={() => { setManual(null); setPickedLine(null); onLocate() }}
-      >⌖</button>
       {origin && (
         <button
           className={`about-btn st-toggle${tripOpen ? " st-toggle--open" : ""}`}
@@ -67,7 +65,7 @@ export default function StationView({ data, nearest, locating, onLocate }) {
     return (
       <div className="station-view">
         {search}
-        <p className="st-empty">Escolhe uma estação ou usa a tua localização para ver os próximos metros.</p>
+        <p className="st-empty">Escolhe uma estação ou toca no botão de localização para ver os próximos metros.</p>
       </div>
     )
   }

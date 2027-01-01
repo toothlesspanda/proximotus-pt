@@ -79,17 +79,10 @@ export default function App() {
     geo.locate()
   }, [geo.locate])
 
+  // A new location (the user pressed the button again) re-centers the global map on the nearest station
   useEffect(() => {
-    if (!geo.nearest) return
-    const { station } = geo.nearest
-    if (zoomToPointFn) {
-      zoomToPointFn(station.x, station.y)
-    }
-  }, [geo.nearest, zoomToPointFn])
-
-  const handleResetLocation = useCallback(() => {
-    geo.clear()
-  }, [geo.clear])
+    if (geo.nearest) setPendingZoom({ x: geo.nearest.station.x, y: geo.nearest.station.y })
+  }, [geo.nearest])
 
   return (
     <>
@@ -129,7 +122,7 @@ export default function App() {
           onOpenLine={openLine}
         />
       )}
-      <BottomPanel global={showGlobal} lineFocus={lineFocus} onStationChange={(lineId, stopId) => { navStation.current = { lineId, stopId } }} view={view} theme={theme} onCycleTheme={cycleTheme} data={data} lineStatus={lineStatus} loading={loading} onRefresh={refresh} nearestStation={geo.nearest} onLocate={handleLocate} onResetLocation={handleResetLocation} locating={geo.locating} geoError={geo.error} />
+      <BottomPanel global={showGlobal} lineFocus={lineFocus} onStationChange={(lineId, stopId) => { navStation.current = { lineId, stopId } }} view={view} theme={theme} onCycleTheme={cycleTheme} data={data} lineStatus={lineStatus} loading={loading} onRefresh={refresh} nearestStation={geo.nearest} onLocate={handleLocate} locating={geo.locating} geoError={geo.error} />
     </>
   )
 }

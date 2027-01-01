@@ -9,8 +9,11 @@ import StationSheet from "./StationSheet"
 
 export default function MetroMap({ metroData, nearestStation, setZoomToPointFn, onOpenLine }) {
   const [selectedStop, setSelectedStop] = useState(null)
-  // Select the nearest station when location is detected
+  // Select the nearest station when a new location arrives (not when the map is just opened)
+  const seenNearest = useRef(nearestStation)
   useEffect(() => {
+    if (nearestStation === seenNearest.current) return
+    seenNearest.current = nearestStation
     if (nearestStation) setSelectedStop(nearestStation.station.stopId)
   }, [nearestStation])
   const { viewBox, containerRef, handlers, onWheel, zoomIn, zoomOut, zoomReset, zoomToPoint, panTo } = useMapControls()

@@ -1,6 +1,6 @@
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import TrainIcon from "./TrainIcon"
-import { lines } from "../data/lines"
+import { lines, linesAtStop } from "../data/lines"
 import { DESTINATIONS } from "../constants"
 import { isAtStation, formatTime, shortName } from "../utils"
 
@@ -55,7 +55,7 @@ export function terminalName(lineId, dir) {
   return station ? station.name : label
 }
 
-function renderLineTable(data, lineId, stations) {
+function renderLineTable(data, lineId, stations, hereId) {
   return (
     <table>
       <colgroup>
@@ -83,7 +83,7 @@ function renderLineTable(data, lineId, stations) {
           const eA = isTerminalA ? null : getStationEntry(data, lineId, s.stopId, "a", isTerminalB)
           const eB = isTerminalB ? null : getStationEntry(data, lineId, s.stopId, "b", isTerminalA)
           return (
-            <tr key={s.stopId}>
+            <tr key={s.stopId} className={s.stopId === hereId ? "coord-row--here" : undefined}>
               <td className="coord-station" title={s.name}>{shortName(s.name)}</td>
               {renderTimeCell(isTerminalA ? undefined : eA?.tempoChegada1, true, eA?.comboio)}
               {renderTimeCell(isTerminalA ? undefined : eA?.tempoChegada2, false, eA?.comboio2)}
@@ -103,8 +103,18 @@ function readOpen() {
   try { return new Set(JSON.parse(localStorage.getItem(OPEN_KEY)) || []) } catch { return new Set() }
 }
 
-export default function StationTimelines({ data, lineStatus, loading, expanded }) {
+export default function StationTimelines({ data, lineStatus, loading, expanded, nearest }) {
   const [open, setOpen] = useState(readOpen)
+  const hereId = nearest?.station.stopId
+  const hereLines = hereId ? linesAtStop(hereId) : []
+
+  // Open the line(s) of the nearest station and bring its row into view
+  useEffect(() => {
+    if (!hereLines.length) return
+    setOpen(prev => new Set([...prev, ...hereLines]))
+    const t = setTimeout(() => document.querySelector(".coord-row--here")?.scrollIntoView({ block: "center", behavior: "smooth" }), 80)
+    return () => clearTimeout(t)
+  }, [nearest])
 
   const toggle = (lineId) => {
     setOpen(prev => {
@@ -138,7 +148,7 @@ export default function StationTimelines({ data, lineStatus, loading, expanded }
       <div className="coord-lines-stack">
         {Object.entries(lines).map(([lineId, line]) => {
           return (
-            <div key={lineId} className={`coord-line${open.has(lineId) ? "" : " coord-line--collapsed"}`} style={{ '--line-color': line.color, '--line-solid': line.solid }}>
+            <div key={lineId} className={`coord-line${open.has(lineId) ? "" : " coord-line--collapsed"}${hereLines.includes(lineId) ? " coord-line--here" : ""}`} style={{ '--line-color': line.color, '--line-solid': line.solid }}>
               <div
                 className="coord-line-header"
                 role="button"
@@ -149,13 +159,14 @@ export default function StationTimelines({ data, lineStatus, loading, expanded }
               >
                 <h3 style={{ color: line.color }}>
                   {line.label}
+                  {hereLines.includes(lineId) && <span className="line-status-tag">Perto de ti</span>}
                   {lineStatus?.[lineId]?.trim() && lineStatus[lineId].trim() !== "Ok" && (
                     <span className="line-status-tag line-status-tag--warn">{lineStatus[lineId].trim()}</span>
                   )}
                 </h3>
                 <svg className="coord-line-chevron" viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6l5 5 5-5" /></svg>
               </div>
-              {open.has(lineId) && renderLineTable(data, lineId, line.stations)}
+              {open.has(lineId) && renderLineTable(data, lineId, line.stations, hereId)}
             </div>
           )
         })}
