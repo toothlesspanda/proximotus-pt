@@ -1,13 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 48 48">
-  <!-- the line: green above the station, blue below it -->
-  <path d="M24 3 L24 20" stroke="#32d74b" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-  <path d="M24 20 L24 45" stroke="#2f9bff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-  <!-- big station: a ring of four colors by position (top green, right yellow, bottom blue, left red) -->
-  <circle cx="24" cy="20" r="9" fill="#17181c" stroke="none"/>
-  <path d="M17.47 13.80 A9 9 0 0 1 30.53 13.80" stroke="#32d74b" stroke-width="5.5" fill="none"/>
-  <path d="M30.20 13.47 A9 9 0 0 1 30.20 26.53" stroke="#ffd60a" stroke-width="5.5" fill="none"/>
-  <path d="M30.53 26.20 A9 9 0 0 1 17.47 26.20" stroke="#2f9bff" stroke-width="5.5" fill="none"/>
-  <path d="M17.80 26.53 A9 9 0 0 1 17.80 13.47" stroke="#ff453a" stroke-width="5.5" fill="none"/>
-  <!-- next station -->
-  <circle cx="24" cy="40" r="3" fill="#17181c" stroke="#2f9bff" stroke-width="3"/>
+  <g transform="rotate(-90 24 24)">
+    <path d="M24 3 L24 20" stroke="#32d74b" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <path d="M24 20 L24 45" stroke="#2f9bff" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <circle cx="24" cy="20" r="9" fill="#17181c" stroke="none"/>
+    <path d="M17.47 13.80 A9 9 0 0 1 30.53 13.80" stroke="#32d74b" stroke-width="5.5" fill="none"/>
+    <path d="M30.20 13.47 A9 9 0 0 1 30.20 26.53" stroke="#ffd60a" stroke-width="5.5" fill="none"/>
+    <path d="M30.53 26.20 A9 9 0 0 1 17.47 26.20" stroke="#2f9bff" stroke-width="5.5" fill="none"/>
+    <path d="M17.80 26.53 A9 9 0 0 1 17.80 13.47" stroke="#ff453a" stroke-width="5.5" fill="none"/>
+    <circle cx="24" cy="40" r="3" fill="#17181c" stroke="#2f9bff" stroke-width="3"/>
+  </g>
 </svg>
